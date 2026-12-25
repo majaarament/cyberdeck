@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket pal</title>
+<style>
+:root{--ink:#4A1736;--red:#C92A57;color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#FFCFDD;color:var(--ink);font:500 17px/1.45 ui-rounded,"SF Pro Rounded","Trebuchet MS",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 16px 60px;display:grid;gap:14px}h1{font-size:32px;margin:0}h2{font-size:21px;margin:0}
+section,details{background:#FFF6D6;border-radius:24px;padding:18px;display:grid;gap:10px}details{display:block}summary{font-size:20px;font-weight:700;cursor:pointer;min-height:32px}
+details>*+*{margin-top:12px}p{margin:0}label{display:grid;gap:4px;font-weight:700}small{font-weight:400;font-size:15px}ol{margin:0;padding-left:22px;font-size:15px}
+input,select,button{font:inherit;color:inherit;min-height:48px;border-radius:16px;border:2px solid #E7D3A8;background:#fff;padding:0 14px;width:100%}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
+button{background:var(--red);color:#fff;border:0;font-weight:700;border-radius:24px;cursor:pointer}button.alt{background:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .x{flex:0 0 auto;width:auto;min-height:40px}
+.pets{display:flex;flex-wrap:wrap;gap:8px}.pets button{width:auto;flex:1;background:#fff;color:var(--ink);border:3px solid transparent;text-transform:capitalize}.pets [aria-pressed=true]{border-color:var(--red)}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px}
+code{background:#fff;padding:2px 6px;border-radius:6px;word-break:break-all}[hidden]{display:none!important}a{color:var(--red)}
+</style></head><body><main>
+<h1>Pocket pal</h1>
+<section id="lock" hidden><h2>Say hello first</h2><p>Turn the knob to the last screen and type the code you see there.</p><form id="pinf" class="row"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Code on the screen"><button>Open</button></form></section>
+<div id="app" hidden style="display:contents">
+<section class="on"><h2>Ask Claude</h2><form id="askf" class="row"><input id="q" maxlength="180" autocomplete="off" aria-label="Your question" placeholder="Why is the sky blue?"><button class="x">Ask</button></form><p id="ans" aria-live="polite" hidden></p></section>
+<section><h2>To-dos</h2><div id="tasks"></div><form id="todof" class="row"><input id="todo" maxlength="60" autocomplete="off" aria-label="New to-do" placeholder="Send the invoice"><button class="x">Add</button></form><small id="done"></small></section>
+<section><h2>Animal</h2><div class="pets" id="pets"></div></section>
+<details id="dwifi"><summary>Wi-Fi</summary><p><small>Save up to two, like work and your phone's hotspot. The knob only sees 2.4 GHz networks. On an iPhone hotspot, turn on Maximize Compatibility. Networks with a sign-in page won't work.</small></p>
+<form id="wifif"><label>Save as<select id="slot"><option value="0">First network</option><option value="1">Second network</option></select></label><br><label>Network name<input id="ssid" maxlength="32" list="nets" autocomplete="off" autocapitalize="none"></label><datalist id="nets"></datalist><br><label>Password<input id="pass" type="password" maxlength="63" autocomplete="off"></label><br><button>Save and connect</button><br><br><button type="button" class="alt" id="scan">Look for networks</button></form></details>
+<details><summary>Weather, clock and screen</summary><form id="wxf"><label>City<input id="city" maxlength="44" placeholder="Amsterdam"></label><small id="wxs"></small><br>
+<label>Temperature<select id="fahrenheit"><option value="">Celsius</option><option value="1">Fahrenheit</option></select></label><br><label>Clock<select id="h12"><option value="">14:30</option><option value="1">2:30</option></select></label><br><label>Brightness<input type="range" id="brightness" min="10" max="100"></label><br><button>Save</button></form></details>
+<details><summary>Calendar</summary><p id="cals"></p><p><small>Paste your calendar's private iCal address. In Google Calendar on a computer: Settings, pick your calendar, Integrate calendar, then "Secret address in iCal format". Anyone with that address can read your calendar, so treat it like a password. Work accounts sometimes switch it off.</small></p><form id="calf"><label>Private iCal address<input id="calendar" type="password" autocomplete="off" maxlength="500"></label><br><button>Save</button></form></details>
+<details><summary>Claude</summary><p id="cls"></p><p><small>Make a key at platform.claude.com. It is billed per question and is separate from a Claude subscription, so set a monthly spending limit there.</small></p><form id="clf"><label>API key<input id="claude_key" type="password" autocomplete="off" maxlength="150"></label><br><label>Model<select id="model"><option value="claude-opus-5-6">Opus 5.6, the smartest</option><option value="claude-sonnet-5-6">Sonnet 5.6, about half the price</option><option value="claude-haiku-5-5">Haiku 5.5, the cheapest</option></select></label><br><button>Save</button></form></details>
+<details id="dsp"><summary>Spotify</summary><p id="sps"></p><ol><li>Sign in at developer.spotify.com/dashboard and create an app. Choose Web API.</li><li>Give it this redirect address, exactly: <code>http://127.0.0.1:8888/callback</code></li><li>Copy the app's client ID into the box and press Connect.</li><li>Agree on Spotify's page. The next page won't open, and that's fine: copy its whole address and paste it in the last box.</li></ol><br>
+<form id="spf"><label>Client ID<input id="spotify_id" autocomplete="off" autocapitalize="none" maxlength="60"></label><br><button>Connect Spotify</button></form><p id="splink" hidden><a id="spa" target="_blank" rel="noopener">Open Spotify's page</a></p><form id="spf2"><label>Address of the page that didn't open<input id="address" autocomplete="off" maxlength="1500"></label><br><button>Finish</button></form></details>
+<small id="ver"></small></div><div id="msg" role="status" hidden></div></main>
+<script>
+const $=i=>document.getElementById(i);let S={},tm,first=true;
+const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,5000)};
+async function post(u,b){try{const r=await(await fetch('/api/'+u,{method:'POST',headers:{'Content-Type':'application/json','X-Pal':'1'},body:JSON.stringify(b)})).json();if(r.error==='locked'){load();return null}if(r.error){msg(r.error);return null}return r}catch(e){msg("I can't reach the knob. Are you on the same Wi-Fi?");return null}}
+async function load(){let s;try{s=await(await fetch('/api/state')).json()}catch(e){return}S=s;$('lock').hidden=!s.locked;$('app').hidden=!!s.locked;if(s.locked)return;
+ $('tasks').replaceChildren(...s.tasks.map((t,i)=>{const d=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button');d.className='row';p.textContent=t;b.className='x alt';b.textContent='Remove';b.onclick=async()=>{await post('todo',{remove:i});load()};d.append(p,b);return d}));
+ $('done').textContent=s.done.length?'Done today: '+s.done.join(', '):'Tap a finished one on the knob to feed your animal.';
+ $('pets').replaceChildren(...s.animals.map(a=>{const b=document.createElement('button');b.textContent=a==='panda'?'red panda':a;b.setAttribute('aria-pressed',a===s.animal);b.onclick=async()=>{await post('settings',{animal:a});load()};return b}));
+ $('ans').hidden=!(s.waiting||s.answer);$('ans').textContent=s.waiting?'Thinking…':s.answer;
+ $('wxs').textContent=['','Looking for that city…','','I could not get the weather. Is the city spelled right?'][s.weather];$('cals').textContent=['Not set up yet.','Reading it…','Your calendar is connected.','I could not read that address.'][s.calendar];
+ $('cls').textContent=s.claude?'A key is saved. Leave the box empty to keep it.':'No key yet.';$('sps').textContent=s.spotify?'Spotify is connected.':'Not connected yet.';$('ver').textContent='Version '+s.version;
+ document.querySelectorAll('.on').forEach(e=>e.hidden=!s.online);
+ if(first){first=false;for(const k of['city','spotify_id','brightness','model'])$(k).value=s[k];for(const k of['fahrenheit','h12'])$(k).value=s[k]?'1':'';$('ssid').value=s.ssid[0];$('dwifi').open=!s.online;post('settings',{utc_off:-new Date().getTimezoneOffset()*60})}}
+const on=(f,fn)=>$(f).addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;try{await fn()}finally{if(b)b.disabled=false}load()});
+on('pinf',async()=>{if(await post('pin',{pin:$('pin').value.replace(/\D/g,'')}))$('pin').value=''});
+on('askf',async()=>{if(await post('ask',{q:$('q').value}))$('q').value=''});
+on('todof',async()=>{if(await post('todo',{add:$('todo').value}))$('todo').value=''});
+on('wifif',async()=>{if(await post('settings',{slot:+$('slot').value,ssid:$('ssid').value,pass:$('pass').value})){$('pass').value='';msg('Saved. Watch the knob: when it is online, it shows a new address to open on that same Wi-Fi.')}});
+on('wxf',async()=>{if(await post('settings',{city:$('city').value,fahrenheit:!!$('fahrenheit').value,h12:!!$('h12').value,brightness:+$('brightness').value}))msg('Saved.')});
+on('calf',async()=>{if(await post('settings',{calendar:$('calendar').value})){$('calendar').value='';msg('Saved.')}});
+on('clf',async()=>{const b={model:$('model').value};if($('claude_key').value)b.claude_key=$('claude_key').value;if(await post('settings',b)){$('claude_key').value='';msg('Saved.')}});
+on('spf',async()=>{if(!await post('settings',{spotify_id:$('spotify_id').value}))return;const r=await post('spotify',{});if(r){$('spa').href=r.url;$('splink').hidden=false}});
+on('spf2',async()=>{if(await post('spotify',{address:$('address').value})){$('address').value='';msg('Spotify is connected.')}});
+$('slot').onchange=()=>$('ssid').value=S.ssid[+$('slot').value];
+$('scan').onclick=async()=>{msg('Looking…');try{const r=await(await fetch('/api/scan')).json();$('nets').replaceChildren(...r.networks.map(n=>{const o=document.createElement('option');o.value=n;return o}));msg(r.networks.length?'Found '+r.networks.length+'. Tap the network name box to pick one.':'I found none.')}catch(e){msg('That did not work. Type the name instead.')}};
+load();setInterval(()=>{if(!document.hidden)load()},3000);
+</script></body></html>

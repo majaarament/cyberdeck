@@ -1,0 +1,3 @@
+config POCKET_NO_BOARD
+    bool "Leave out the screen, knob and Wi-Fi (for tests without the hardware)"
+    default n

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400">
+<!-- Things that are not the animal: apples, weather, the meeting sign, the briefcase. -->
+<g id="apple_red" transform="scale(1.35)"><path d="M0-13C16-24 26-4 17 11 11 22 4 19 0 17-4 19-11 22-17 11-26-4-16-24 0-13Z" fill="#D62F4B" stroke="#5B3A2E" stroke-width="4"/><path d="M0-13Q0-22 5-27" stroke="#5B3A2E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4-20Q14-30 20-20 12-14 4-20Z" fill="#4E9A51"/><path d="M-11-3Q-10-9-5-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></g>
+<g id="apple_green"><path d="M0-13C16-24 26-4 17 11 11 22 4 19 0 17-4 19-11 22-17 11-26-4-16-24 0-13Z" fill="#8FBF3F" stroke="#5B3A2E" stroke-width="4"/><path d="M0-13Q0-22 5-27" stroke="#5B3A2E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4-20Q14-30 20-20 12-14 4-20Z" fill="#4E9A51"/><path d="M-11-3Q-10-9-5-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></g>
+<g id="sun"><circle r="42" fill="none" stroke="#FFB52E" stroke-width="11" stroke-dasharray="11 11"/><circle r="28" fill="#FFB52E"/></g>
+<path id="moon" d="M10-36A36 36 0 1 0 34 14 30 30 0 1 1 10-36Z" fill="#FFF3C4" stroke="#F0C75E" stroke-width="5" stroke-linejoin="round"/>
+<path id="cloud" d="M-34 16a22 22 0 0 1 0-44 30 30 0 0 1 57-6 25 25 0 0 1 9 50Z" fill="#fff"/>
+<path id="rain" d="M-24 34l-7 20M2 34l-7 20M28 34l-7 20" stroke="#2F6FD0" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g id="snow" fill="#fff"><circle cx="-26" cy="38" r="6"/><circle cx="0" cy="50" r="6"/><circle cx="26" cy="38" r="6"/></g>
+<path id="bolt" d="M4 18-14 48H-2L-10 72 18 38H5L14 18Z" fill="#FFC93C" stroke="#8A5A1E" stroke-width="3" stroke-linejoin="round"/>
+<g id="sign"><path d="M-128-26V134M128-26V134" stroke="#8A4B2A" stroke-width="12" stroke-linecap="round"/><rect x="-158" y="-138" width="316" height="132" rx="22" fill="#FFF6D6" stroke="#8A4B2A" stroke-width="8"/></g>
+<g id="briefcase"><path d="M-14-29v-12h28v12" fill="none" stroke="#FFD98A" stroke-width="8"/><rect x="-40" y="-29" width="80" height="58" rx="11" fill="#B8683C"/><path d="M-40-3h80" stroke="#8A4B2A" stroke-width="5"/><rect x="-8" y="-11" width="16" height="15" rx="4" fill="#FFD98A"/></g>
+<path id="heart" d="M0 24C-34-2-20-28 0-12 20-28 34-2 0 24Z" fill="#E2456F"/>
+<g id="disc"><circle r="112" fill="#4A3F86"/><circle r="86" fill="none" stroke="#6A5DB5" stroke-width="4"/><circle r="64" fill="none" stroke="#6A5DB5" stroke-width="4"/><circle r="38" fill="#FF8FA8"/><circle r="9" fill="#2B2350"/></g>
+</svg>
